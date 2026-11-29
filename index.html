@@ -1013,31 +1013,78 @@
             <p class="contact-script">Contact</p>
 
             <div class="contact-methods">
-              <div class="contact-item">
+              <div class="contact-item" id="phoneCard">
                 <span class="contact-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2a1 1 0 011-.24c1.12.37 2.33.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.01L6.6 10.8z"/></svg>
                 </span>
-                <div>
-                  <span class="contact-label">PHONE NUMBER</span>
+                <div class="contact-body">
+                  <span class="contact-label">PHONE NUMBER (NHẤN ĐỂ GỌI)</span>
                   <div class="contact-val-row">
-                    <a href="tel:03531825543" class="contact-val">0353 1825 543</a>
-                    <button type="button" class="copy-btn" data-copy="0353 1825 543" aria-label="Sao chép số điện thoại">Sao chép</button>
+                    <button type="button" class="contact-val contact-trigger" id="phoneTrigger" aria-expanded="false" aria-controls="phoneActionBox">0353185543</button>
+                    <button type="button" class="copy-btn" data-copy="0353185543" aria-label="Sao chép số điện thoại">Sao chép</button>
+                  </div>
+                  <div class="phone-action-box" id="phoneActionBox" hidden>
+                    <a href="tel:0353185543" class="call-now-btn" id="callNowBtn">
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 006.6 6.6l2.2-2.2a1 1 0 011-.24c1.12.37 2.33.57 3.6.57a1 1 0 011 1V20a1 1 0 01-1 1C10.6 21 3 13.4 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.01L6.6 10.8z"/></svg>
+                      Gọi ngay: 0353185543
+                    </a>
                   </div>
                 </div>
               </div>
 
-              <div class="contact-item">
+              <div class="contact-item" id="emailCard">
                 <span class="contact-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2zm8 7.2L4.8 7.5v9.5h14.4V7.5L12 12.2z"/></svg>
                 </span>
-                <div>
-                  <span class="contact-label">EMAIL ADDRESS</span>
+                <div class="contact-body">
+                  <span class="contact-label">EMAIL ADDRESS (NHẤN ĐỂ SOẠN MAIL)</span>
                   <div class="contact-val-row">
-                    <a href="mailto:hoangbichngoc0703@gmail.com" class="contact-val">hoangbichngoc0703@gmail.com</a>
+                    <button type="button" class="contact-val contact-trigger" id="emailTrigger" aria-expanded="false" aria-controls="mailBox">hoangbichngoc0703@gmail.com</button>
                     <button type="button" class="copy-btn" data-copy="hoangbichngoc0703@gmail.com" aria-label="Sao chép email">Sao chép</button>
                   </div>
                 </div>
               </div>
+            </div>
+
+            <!-- Khung để lại thông tin & gửi mail -->
+            <div class="mail-composer-card" id="mailBox">
+              <div class="mail-composer-head">
+                <div>
+                  <span class="mail-eyebrow">GỬI EMAIL / ĐỂ LẠI THÔNG TIN</span>
+                  <h3>Kết nối cùng Bích Ngọc</h3>
+                </div>
+                <a href="mailto:hoangbichngoc0703@gmail.com" class="mail-direct-link">Mở app Mail ↗</a>
+              </div>
+
+              <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="senderName">Họ và tên <span aria-hidden="true">*</span></label>
+                    <input type="text" id="senderName" name="name" placeholder="Ví dụ: Nguyễn Văn A" required />
+                  </div>
+                  <div class="form-field">
+                    <label for="senderContact">Email hoặc Số điện thoại của bạn <span aria-hidden="true">*</span></label>
+                    <input type="text" id="senderContact" name="contact" placeholder="email@congty.com / 09xx..." required />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="mailSubject">Tiêu đề</label>
+                  <input type="text" id="mailSubject" name="subject" placeholder="Ví dụ: Trao đổi cơ hội hợp tác / Phỏng vấn Content Marketing" />
+                </div>
+
+                <div class="form-field">
+                  <label for="mailMessage">Nội dung lời nhắn <span aria-hidden="true">*</span></label>
+                  <textarea id="mailMessage" name="message" rows="3" placeholder="Để lại thông tin hoặc lời nhắn của bạn..." required></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="submitMailBtn">Gửi thông tin qua Email</button>
+                  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hoangbichngoc0703@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="gmailFallbackBtn">Mở Gmail Web</a>
+                </div>
+
+                <div class="mail-status" id="mailStatus" hidden></div>
+              </form>
             </div>
           </div>
 

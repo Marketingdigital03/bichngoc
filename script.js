@@ -146,4 +146,110 @@
       }
     });
   });
+
+  // 8. Phone click -> reveal Call button
+  const phoneTrigger = document.getElementById('phoneTrigger');
+  const phoneActionBox = document.getElementById('phoneActionBox');
+  if (phoneTrigger && phoneActionBox) {
+    phoneTrigger.addEventListener('click', () => {
+      const willOpen = phoneActionBox.hasAttribute('hidden');
+      if (willOpen) {
+        phoneActionBox.removeAttribute('hidden');
+      } else {
+        phoneActionBox.setAttribute('hidden', '');
+      }
+      phoneTrigger.setAttribute('aria-expanded', String(willOpen));
+    });
+  }
+
+  // 9. Email click -> focus & highlight mail compose box
+  const emailTrigger = document.getElementById('emailTrigger');
+  const mailBox = document.getElementById('mailBox');
+  const senderNameInput = document.getElementById('senderName');
+  let focusHighlightTimer;
+  if (emailTrigger && mailBox) {
+    emailTrigger.addEventListener('click', () => {
+      mailBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      mailBox.classList.add('active-focus');
+      emailTrigger.setAttribute('aria-expanded', 'true');
+      clearTimeout(focusHighlightTimer);
+      focusHighlightTimer = setTimeout(() => mailBox.classList.remove('active-focus'), 2200);
+      if (senderNameInput) {
+        setTimeout(() => senderNameInput.focus(), 320);
+      }
+    });
+  }
+
+  // 10. Contact form -> compose & jump to email
+  const contactForm = document.getElementById('contactForm');
+  const mailStatus = document.getElementById('mailStatus');
+  const gmailFallbackBtn = document.getElementById('gmailFallbackBtn');
+  const recipientEmail = 'hoangbichngoc0703@gmail.com';
+
+  const buildMailLinks = () => {
+    const name = document.getElementById('senderName')?.value.trim() || '';
+    const contact = document.getElementById('senderContact')?.value.trim() || '';
+    const rawSubject = document.getElementById('mailSubject')?.value.trim() || '';
+    const message = document.getElementById('mailMessage')?.value.trim() || '';
+
+    const subject = rawSubject || `Liên hệ từ Portfolio — ${name || 'Khách ghé thăm'}`;
+    const bodyLines = [
+      `Họ và tên: ${name || '(Chưa nhập)'}`,
+      `Thông tin liên hệ: ${contact || '(Chưa nhập)'}`,
+      '',
+      'Nội dung lời nhắn:',
+      message || '(Không có nội dung)',
+    ];
+    const body = bodyLines.join('\n');
+
+    const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return { mailtoUrl, gmailUrl, name, contact, message };
+  };
+
+  if (contactForm) {
+    contactForm.addEventListener('input', () => {
+      if (gmailFallbackBtn) {
+        gmailFallbackBtn.href = buildMailLinks().gmailUrl;
+      }
+    });
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { mailtoUrl, gmailUrl, name, contact, message } = buildMailLinks();
+
+      if (!name || !contact || !message) {
+        if (mailStatus) {
+          mailStatus.removeAttribute('hidden');
+          mailStatus.textContent = 'Vui lòng điền đầy đủ Họ và tên, Email/SĐT liên hệ và Nội dung lời nhắn trước khi gửi.';
+        }
+        showToast('Vui lòng nhập đầy đủ thông tin bắt buộc');
+        return;
+      }
+
+      if (gmailFallbackBtn) gmailFallbackBtn.href = gmailUrl;
+
+      // Trigger default mail app
+      const mailAnchor = document.createElement('a');
+      mailAnchor.href = mailtoUrl;
+      mailAnchor.style.display = 'none';
+      document.body.appendChild(mailAnchor);
+      mailAnchor.click();
+      mailAnchor.remove();
+
+      if (mailStatus) {
+        mailStatus.removeAttribute('hidden');
+        mailStatus.innerHTML = '';
+        const textNode = document.createTextNode('Đang mở ứng dụng Email với thông tin của bạn. Nếu trình duyệt chưa tự mở, bạn có thể bấm ');
+        const fallbackA = document.createElement('a');
+        fallbackA.href = gmailUrl;
+        fallbackA.target = '_blank';
+        fallbackA.rel = 'noopener noreferrer';
+        fallbackA.textContent = 'Gửi nhanh qua Gmail Web ↗';
+        mailStatus.appendChild(textNode);
+        mailStatus.appendChild(fallbackA);
+      }
+      showToast('Đã tạo nội dung email tới Bích Ngọc');
+    });
+  }
 })();
